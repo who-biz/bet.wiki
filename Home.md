@@ -8,7 +8,7 @@ Bet is an implementation of the Pangea protocol.  It serves as an engine behind 
 
 Pangea is a decentralized protocol for emulating card games. Pangea uses cryptographic tools to ensure fair games and provides schemes for secure deck-shuffling, face-up/face-down card orientations, and more, using _curve25519_.  Originally, Pangea Poker used lightning network for payment channels as block times were too slow for turn-based game development.  Chips new PBaaS-based chain has 10 second blocks, and therefore dependency on LN has been removed.
 
-## Relevant Repostories
+## Relevant Repositories
 
 [Bet - Implementation in C of Pangea Protocol](https://github.com/chips-blockchain/bet)
 
