@@ -18,3 +18,6 @@ Pangea is a decentralized protocol for emulating card games. Pangea uses cryptog
 
 ## Documentation
 
+[Bet]()
+
+[CHIPS]()
