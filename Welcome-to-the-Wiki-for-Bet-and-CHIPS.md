@@ -1,6 +1,5 @@
 ![chips_logo_chip](https://user-images.githubusercontent.com/37732338/206760566-a3399c6f-ddd0-4e4a-80f0-563f03f85c7b.png)
 
-# Welcome to the Wiki for Bet and CHIPS!
 This wiki is a work in progress, and will be updated periodically throughout design phase of the new `chips` blockchain, which leverages VerusCoin's PBaaS (Public Blockchain as a Service) technology.
 
 ## Introduction
