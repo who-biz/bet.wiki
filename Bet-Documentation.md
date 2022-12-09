@@ -20,10 +20,10 @@ Decentralized card games are one of the most difficult challenges in the crypto 
 In card games, ensuring that the deck has not been tampered with is of paramount importance. To achieve this, PANGEA uses a method similar to coin shuffle. All game participants are involved in this process and if just one single player is honest, then the deck is properly shuffled.
 
 ## Protocol Speed and Bandwidth Usage
-The problem with the other known methods for [Mental Poker](https://people.csail.mit.edu/rivest/ShamirRivestAdleman-MentalPoker.pdf) protocols are that they require a lot of bandwidth and are not as fast as PANGEA. PANGEA achieves its speed by using a single curve25519 field multiply for the vast majority of its encrypt and decrypt functions. This creates an order of magnitude speedup and reduction of bandwidth required.
+The problem with the other known methods for [Mental Poker](https://people.csail.mit.edu/rivest/ShamirRivestAdleman-MentalPoker.pdf) protocols are that they require excessive of bandwidth, and are time-intensive. PANGEA achieves a sufficient speed by using a single _curve25519_ field multiply, for the vast majority of its encryption and decryption functions. This also greatly reduces bandwidth consumption.
 
 ## Recovering from Player Disconnection
-The final major problem is recovering from a player disconnection. All players are involved in the shuffling and decrypting process. Therefore, if any player disconnects, there is no way to decrypt any more cards. For this reason, a backup method for deck recovery is necessary.
+The final major problem is recovering from a player disconnection. All players are involved in the shuffling and decryption process. Therefore, if any player disconnects, there is no way to decrypt any more cards. For this reason, a backup method for deck recovery is necessary.
 
 In this event, we also need to verify that the correct deck was recovered. This can be done by making a commitment to the deck's pubkeys before game initialization. [Shamir's Shared Secret](https://www.cs.tau.ac.il/~bchor/Shamir.html) is used to distribute shards to all players in game. Then, as a group `M-of-N`, the players are able to reconstruct any (or all) player's cards. Play can then continue, albeit at a slower pace.
 
