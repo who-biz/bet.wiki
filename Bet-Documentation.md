@@ -62,7 +62,7 @@ bits256 xoverz_donna(bits256 a)
     return(result);
 }
 ```
-The key mathematical aspect utilized by `bet` is that a _curve25519_ public key is based on a field division of the two parts of the complex number: `X/Z`.  It is assumed that calculating the reverse is mathematically hard (i.e. going from the value of X/Z to find the individual X and Z elements requires a lot of brute force, or a quantum computer).  As _curve25519_ encryption is based upon the same assumption, it is likely valid. PANGEA makes a further assumption that `Z/X` is equally mathematically hard. 
+The key mathematical aspect utilized by `bet` is that a _curve25519_ public key is based on a field division of the two parts of the complex number: `X/Z`.  It is assumed that calculating the reverse is mathematically hard (i.e. going from the value of `X/Z` to find the individual `X` and `Z` elements requires a lot of brute force, or a quantum computer).  As _curve25519_ encryption is based upon the same assumption, it is likely valid. PANGEA makes a further assumption that `Z/X` is equally mathematically hard. 
 
 A simple proof that this is true follows:
 
