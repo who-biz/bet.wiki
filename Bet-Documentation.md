@@ -35,7 +35,7 @@ One way to mitigate this is to have an M-of-N transaction signed after each roun
 
 ## Overview of Cryptographic Fundamentals Employed by Bet
 
-Pangea and Bet use [_curve25519_ for high-speed elliptic-curve cryptography](https://cr.yp.to/ecdh.html). Below, you will find a fundamental _curve25519_ operation, which takes (as input) a 256 bit scalar and a compressed field element. Not all 256 values are valid, so a few bits need to be hard-coded:
+Pangea and Bet use [_curve25519_ for high-speed elliptic-curve cryptography](https://cr.yp.to/ecdh.html). Below, you will find a fundamental _curve25519_ operation, which takes (as input) a 256-bit scalar and a compressed field element. Not all 256 values are valid, so a few bits need to be hard-coded:
 ```
 bits256 curve25519(bits256 mysecret,bits256 basepoint)
 {
@@ -46,7 +46,7 @@ bits256 curve25519(bits256 mysecret,bits256 basepoint)
     return(fcontract(fmul(x,crecip(z))));
 }
 ```
-The compressed field element is then expanded, and a complex multiplication is done to create X and Z values. Finally X/Z is calculated by doing a field multiplication between X and the reciprocal of Z.  This field element is compressed.  
+The compressed field element is then expanded, and a complex multiplication is done to create `X` and `Z` values. Finally `X/Z` is calculated by doing a field multiplication between `X` and the reciprocal of `Z`.  This field element is compressed.  
 
 Below is a 32-bit CPU compatible equivalent function, where the basepoint is hard-coded to the generator `{ 9, 0, 0, 0, 0, 0, 0, 0 }`.  From this operation, a public key results, generated from private key `a`:
 ```
