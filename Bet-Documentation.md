@@ -35,17 +35,20 @@ One way to mitigate this is to have an M-of-N transaction signed after each roun
 
 ## Cryptographic Primitives Employed by Bet
 
-Pangea and Bet use [_curve25519_ for high-speed elliptic curve cryptographic operations](https://cr.yp.to/ecdh.html). Below, you will find a fundamental curve25519 operation, which takes (as input) a 256 bit scalar and a compressed field element. Not all 256 values are valid, so a few bits need to be hard-coded:
-```bits256 curve25519(bits256 mysecret,bits256 basepoint)
+Pangea and Bet use [_curve25519_ for high-speed elliptic curve cryptographic operations](https://cr.yp.to/ecdh.html). Below, you will find a fundamental _curve25519_ operation, which takes (as input) a 256 bit scalar and a compressed field element. Not all 256 values are valid, so a few bits need to be hard-coded:
+```
+bits256 curve25519(bits256 mysecret,bits256 basepoint)
 {
     bits320 bp,x,z;
     mysecret.bytes[0] &= 0xf8, mysecret.bytes[31] &= 0x7f, mysecret.bytes[31] |= 0x40;
     bp = fexpand(basepoint);
     cmult(&x,&z,mysecret,bp);
     return(fcontract(fmul(x,crecip(z))));
-}```
+}
+```
 The compressed field element is then expanded, and a complex multiplication is done to create X and Z values. Finally X/Z is calculated by doing a field multiplication between X and the reciprocal of Z.  This field element is compressed.  Below is a 32-bit CPU compatible equivalent function, where the basepoint is hard-coded to the generator `{ 9, 0, 0, 0, 0, 0, 0, 0 }`.  From this operation, a public key results, generated from private key `a`:
-```bits256 xoverz_donna(bits256 a)
+```
+bits256 xoverz_donna(bits256 a)
 {
     limb x[10],zmone[10],z[10],bp[10],out[11]; bits256 result,basepoint;
     memset(basepoint.bytes,0,sizeof(basepoint)), basepoint.bytes[0] = 9;
@@ -55,8 +58,11 @@ The compressed field element is then expanded, and a complex multiplication is d
     fmul32(out,x,zmone);
     fcontract32(result.bytes,out);
     return(result);
-}```
-The key mathematical aspect utilized by `bet` is that a _curve25519_ public key is based on a field division of the two parts of the complex number: `X/Z`.  It is assumed that calculating the reverse is mathematically hard (i.e. going from the value of X/Z to find the individual X and Z elements requires a lot of brute force, or a quantum computer).  As _curve25519_ encryption is based upon the same assumption, it is likely valid. PANGEA makes a further assumption that Z/X is equally mathematically hard. A simple proof that this is true follows:
+}
+```
+The key mathematical aspect utilized by `bet` is that a _curve25519_ public key is based on a field division of the two parts of the complex number: `X/Z`.  It is assumed that calculating the reverse is mathematically hard (i.e. going from the value of X/Z to find the individual X and Z elements requires a lot of brute force, or a quantum computer).  As _curve25519_ encryption is based upon the same assumption, it is likely valid. PANGEA makes a further assumption that Z/X is equally mathematically hard. 
+
+A simple proof that this is true follows:
 
 If calculating `Z/X` is not mathematically hard, we could simply calculate the reciprocal of `X/Z` to find `Z/X` and solve for _curve25519_ private keys. Since the reciprocal that converts between `X/Z` and `Z/X` does not make these reverse _curve25519_ calculations mathematically easier, it follows the Z/X form should possess the same security.
 
@@ -68,7 +74,7 @@ X/Z.privA*pubB == X/Z.privB*pubA
 ```
 PANGEA designates specifically chosen keypairs as cards.  Additionally, it requires that the second byte of the private key is the card index 0 to 51. To create a deck, we need 52 private keys.  These private keys are defined such that no two keys/cards have the same second byte (located at offset 1).
 
-Players are also designated by their public keys (which should be a session based keypair). This allows encoding each card for each player. Essentially each "card" is a vector of field elements with the special property that only the designated player can decode the private key to determine what value of the second byte.
+Players are also designated by their public keys (which should be a session based keypair). This allows encoding each card, for each player. Essentially, each "card" is a vector of field elements with a special property such that: _only the designated player can decode the private key to determine second byte's value (card identity)_.
 
 Fundamentally, card encryption is a field multiplication between data and a standard _curve25591_ shared secret:
 ```
@@ -81,7 +87,7 @@ bits256 cards777_initcrypt(bits256 data,bits256 privkey,bits256 pubkey,int32_t i
     return(fmul_donna(data,hash));
 }
 ```
-The creator of the deck will thus generate a set of vectors, such that all card index values `[0,51]` are present _once, and only once_.  All cards are field element vectors, such that the corresponding player can decode the vector element and determine the value of the second byte (card index).
+The creator of the deck will thus generate a set of vectors, such that: all card index values `[0,51]` are present _once, and only once_.  All cards are field element vectors, such that the corresponding player can decode the vector element and determine the value of the second byte (card index).
 ```
 cards777_initcrypt(privkey,privkey,playerpubs[j],0);
 ```
