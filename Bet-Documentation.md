@@ -35,7 +35,7 @@ One way to mitigate this is to have an M-of-N transaction signed after each roun
 
 ## Cryptographic Primitives Employed by Bet
 
-Pangea and Bet use [_curve25519_ for high-speed elliptic curve cryptographic operations](https://cr.yp.to/ecdh.html). Below, you will find a fundamental _curve25519_ operation, which takes (as input) a 256 bit scalar and a compressed field element. Not all 256 values are valid, so a few bits need to be hard-coded:
+Pangea and Bet use [_curve25519_ for high-speed elliptic-curve cryptography](https://cr.yp.to/ecdh.html). Below, you will find a fundamental _curve25519_ operation, which takes (as input) a 256 bit scalar and a compressed field element. Not all 256 values are valid, so a few bits need to be hard-coded:
 ```
 bits256 curve25519(bits256 mysecret,bits256 basepoint)
 {
