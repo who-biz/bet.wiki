@@ -33,7 +33,7 @@ One way to mitigate this is to have an M-of-N transaction signed after each roun
 
 # Card Deck Creation
 
-## Cryptographic Primitives Employed by Bet
+## Overview of Cryptographic Fundamentals Employed by Bet
 
 Pangea and Bet use [_curve25519_ for high-speed elliptic-curve cryptography](https://cr.yp.to/ecdh.html). Below, you will find a fundamental _curve25519_ operation, which takes (as input) a 256 bit scalar and a compressed field element. Not all 256 values are valid, so a few bits need to be hard-coded:
 ```
@@ -46,7 +46,9 @@ bits256 curve25519(bits256 mysecret,bits256 basepoint)
     return(fcontract(fmul(x,crecip(z))));
 }
 ```
-The compressed field element is then expanded, and a complex multiplication is done to create X and Z values. Finally X/Z is calculated by doing a field multiplication between X and the reciprocal of Z.  This field element is compressed.  Below is a 32-bit CPU compatible equivalent function, where the basepoint is hard-coded to the generator `{ 9, 0, 0, 0, 0, 0, 0, 0 }`.  From this operation, a public key results, generated from private key `a`:
+The compressed field element is then expanded, and a complex multiplication is done to create X and Z values. Finally X/Z is calculated by doing a field multiplication between X and the reciprocal of Z.  This field element is compressed.  
+
+Below is a 32-bit CPU compatible equivalent function, where the basepoint is hard-coded to the generator `{ 9, 0, 0, 0, 0, 0, 0, 0 }`.  From this operation, a public key results, generated from private key `a`:
 ```
 bits256 xoverz_donna(bits256 a)
 {
@@ -60,11 +62,11 @@ bits256 xoverz_donna(bits256 a)
     return(result);
 }
 ```
-The key mathematical aspect utilized by `bet` is that a _curve25519_ public key is based on a field division of the two parts of the complex number: `X/Z`.  It is assumed that calculating the reverse is mathematically hard (i.e. going from the value of X/Z to find the individual X and Z elements requires a lot of brute force, or a quantum computer).  As _curve25519_ encryption is based upon the same assumption, it is likely valid. PANGEA makes a further assumption that Z/X is equally mathematically hard. 
+The key mathematical aspect utilized by `bet` is that a _curve25519_ public key is based on a field division of the two parts of the complex number: `X/Z`.  It is assumed that calculating the reverse is mathematically hard (i.e. going from the value of X/Z to find the individual X and Z elements requires a lot of brute force, or a quantum computer).  As _curve25519_ encryption is based upon the same assumption, it is likely valid. PANGEA makes a further assumption that `Z/X` is equally mathematically hard. 
 
 A simple proof that this is true follows:
 
-If calculating `Z/X` is not mathematically hard, we could simply calculate the reciprocal of `X/Z` to find `Z/X` and solve for _curve25519_ private keys. Since the reciprocal that converts between `X/Z` and `Z/X` does not make these reverse _curve25519_ calculations mathematically easier, it follows the Z/X form should possess the same security.
+If calculating `Z/X` is not mathematically hard, we could simply calculate the reciprocal of `X/Z` to find `Z/X` and solve for _curve25519_ private keys. Since the reciprocal that converts between `X/Z` and `Z/X` does not make these reverse _curve25519_ calculations mathematically easier, it follows that the `Z/X` form should possess the same security.
 
 We also know that a _curve25519_ shared secret provides a secure way for two independent keypairs to communicate with each other:
 ```
@@ -87,11 +89,11 @@ bits256 cards777_initcrypt(bits256 data,bits256 privkey,bits256 pubkey,int32_t i
     return(fmul_donna(data,hash));
 }
 ```
-The creator of the deck will thus generate a set of vectors, such that: all card index values `[0,51]` are present _once, and only once_.  All cards are field element vectors, such that the corresponding player can decode the vector element and determine the value of the second byte (card index).
+The creator of the deck will thus generate a set of vectors, such that: all card index values `[0,51]` are present _once, and only once_.  All cards are field element vectors, such that the corresponding player can decode the vector element and determine the value of the second byte.
 ```
 cards777_initcrypt(privkey,privkey,playerpubs[j],0);
 ```
-Player `j` can determine a specific card's face value, by iterating through each card's public key (known to all) and finding one it can properly decode:
+Player `j` can therefore determine a specific card's face value, by iterating through each card's public key (known to all) until finding one it can properly decode:
 ```
 for (i=0; i<numcards; i++)
 {
@@ -104,4 +106,32 @@ for (i=0; i<numcards; i++)
 
 The function `cards777_initcrypt` is called with the inverse flag so that `Z/X` is used in the field multiplication. This cancels out the `X/Z` reciprocal, resulting in the given card's private key. Only the public key for the matching card would generate a proper public key from the reverse calculated card private key.
 
+## Additional Considerations and Requirements
 
+Above we have covered all tools needed to create and validate the cards for gameplay.
+
+However, we must also ensure that we are re-creating the proper deck (and not a different one), since all values are encrypted.  To ensure this, a commitment value or `sha256` hash of the full deck is necessary. A commitment is used in this scheme, as the probability of a separate deck existing with the correct properties (while also having the same field product of all cards) is quite low.
+
+In order to prevent the deck creator from being able to decode any of the cards, layered encryption and rounds of card shuffling must be present.  Additionally, any player that manages to acquire a record of the raw deck would be able to fully decode all cards.  To prevent this scenario, a blinding value is created from a high-entropy field element.  This high-entropy field element is then multiplied into each card vector element.
+
+This raw deck will be encoded with an `M-of-N` Shamir's secret for each of the players. Since it has been shown that all players are able to decode any card vector in its raw form... each card's ability to be reconstructed from the `M-of-N` Shamir's secret shards is sufficient to allow `M-of-N` reconstruction of any card. This assumes we have knowledge of how the original deck was shuffled.
+
+---------
+
+BELOW HAS NOT BEEN EDITED YET:
+
+It is possible that the deck creator falsifies the MofN backup deck, so it is necessary to obtain decks from a financially disinterested source who has more to lose from having created a faulty deck than to gain from whatever havoc a faulty deck would create. Since not being able to reconstruct a deck from the backup is a failure of a secondary mode, it is not something that can be relied upon by a deck creating attacker and the gains would only be by a participant that wanted to make null and void the result of a specific game. If the consequence of a faulty deck was a forfeit of all funds and the liability of this fell onto the deck creator, we have not only removed all financial incentive to create a faulty deck, but rather created a strong financial incentive to create only valid decks.
+
+The other half of the required data to reconstruct a group shuffled deck is the permutation applied by each player. The requirement to obtain valid MofN data from each player is avoided if the deck creator also adds the blinding values to the MofN data.
+
+The published deck is essentially the facedown cards that all players know the exact shuffling permutation each player applied. However, without knowning the actual card index encoded in the privkey, knowing the original location of a card in the blinded deck does not provide any benefit.
+
+There is still the problem of possible collusion between the deck creator and any specific player. In order to remove this possibility, an independent vendor of blinding factors is utilized. These blinding values are put into the MofN shards and can be reconstructed after a hand to verify proper usage by all the players.
+
+By knowing the entire set of blinding factors each player was assigned, it would be possible to bruteforce the possible encrypted values for the entire deck, so any single player disconnecting can thus be recovered from. If two players disconnect, it would still be possible, but at a drastically increased computational cost. With current day processors, it is estimated that two player disconnects can be reconstructed but a three player disconnect will be very time consuming to reconstruct.
+
+In order to minimize the workload at the blockchain level, all nodes will provide MofN shards for its blinding factors and applied permutations so that the deck used can be the decoded form for the blockchain to apply the game logic to. This divides the work required between the p2p table nodes and the blockchain so that the blockchain only deals with fully transparent decks and the p2p table nodes need to ensure that such data can be reconstructed, with the assumption of non-cheating deck creators and blinding value vendors.
+
+The deck creating node will not have an easy time participating in any cheating as it wont know what blinding values are being used.
+
+The blinding value vendor will not have an easy time participating in any cheating, as it has no control over the permutation applied by each node, not to mention that it wont know what card deck is being shuffled.
