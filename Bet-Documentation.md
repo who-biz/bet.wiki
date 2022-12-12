@@ -30,3 +30,72 @@ In this event, we also need to verify that the correct deck was recovered. This 
 Each hand (re)distributes the total funds (in CHIPS) according to the result of each game. Under normal conditions, the majority of players sign an M-of-N multisignature transaction to release the funds at the conclusion of a table. However, if more than N-M players refuse to sign, there are two major problems. First, funds are distributed incorrectly. Secondly, and even worse, funds are stuck. In the event where more than N-M players end up without any CHIPS, they have no financial incentive to stay online to approve the M-of-N multisignature transaction.
 
 One way to mitigate this is to have an M-of-N transaction signed after each round, limiting unaccounted results to a single game. Various situations may result in all players (except the winner) disconnecting prior the game's end. Financial self-interest and players' frustration at losing a game, among other factors, can motivate this outcome. As such, relying on the losing players to approve a payout is unacceptable. By recording each turn on the blockchain and enforcing blockchain-based payouts, some of this risk can be mitigated effectively.
+
+# Card Deck Creation
+
+## Cryptographic Primitives Employed by Bet
+
+Pangea and Bet use [_curve25519_ for high-speed elliptic curve cryptographic operations](https://cr.yp.to/ecdh.html). Below, you will find a fundamental curve25519 operation, which takes (as input) a 256 bit scalar and a compressed field element. Not all 256 values are valid, so a few bits need to be hard-coded:
+```bits256 curve25519(bits256 mysecret,bits256 basepoint)
+{
+    bits320 bp,x,z;
+    mysecret.bytes[0] &= 0xf8, mysecret.bytes[31] &= 0x7f, mysecret.bytes[31] |= 0x40;
+    bp = fexpand(basepoint);
+    cmult(&x,&z,mysecret,bp);
+    return(fcontract(fmul(x,crecip(z))));
+}```
+The compressed field element is then expanded, and a complex multiplication is done to create X and Z values. Finally X/Z is calculated by doing a field multiplication between X and the reciprocal of Z.  This field element is compressed.  Below is a 32-bit CPU compatible equivalent function, where the basepoint is hard-coded to the generator `{ 9, 0, 0, 0, 0, 0, 0, 0 }`.  From this operation, a public key results, generated from private key `a`:
+```bits256 xoverz_donna(bits256 a)
+{
+    limb x[10],zmone[10],z[10],bp[10],out[11]; bits256 result,basepoint;
+    memset(basepoint.bytes,0,sizeof(basepoint)), basepoint.bytes[0] = 9;
+    fexpand32(bp,basepoint.bytes);
+    cmult32(x,z,a.bytes,bp);
+    crecip32(zmone,z);
+    fmul32(out,x,zmone);
+    fcontract32(result.bytes,out);
+    return(result);
+}```
+The key mathematical aspect utilized by `bet` is that a _curve25519_ public key is based on a field division of the two parts of the complex number: `X/Z`.  It is assumed that calculating the reverse is mathematically hard (i.e. going from the value of X/Z to find the individual X and Z elements requires a lot of brute force, or a quantum computer).  As _curve25519_ encryption is based upon the same assumption, it is likely valid. PANGEA makes a further assumption that Z/X is equally mathematically hard. A simple proof that this is true follows:
+
+If calculating `Z/X` is not mathematically hard, we could simply calculate the reciprocal of `X/Z` to find `Z/X` and solve for _curve25519_ private keys. Since the reciprocal that converts between `X/Z` and `Z/X` does not make these reverse _curve25519_ calculations mathematically easier, it follows the Z/X form should possess the same security.
+
+We also know that a _curve25519_ shared secret provides a secure way for two independent keypairs to communicate with each other:
+```
+curve25519(privA,pubB) == curve25519(privB,pubA)
+ 
+X/Z.privA*pubB == X/Z.privB*pubA
+```
+PANGEA designates specifically chosen keypairs as cards.  Additionally, it requires that the second byte of the private key is the card index 0 to 51. To create a deck, we need 52 private keys.  These private keys are defined such that no two keys/cards have the same second byte (located at offset 1).
+
+Players are also designated by their public keys (which should be a session based keypair). This allows encoding each card for each player. Essentially each "card" is a vector of field elements with the special property that only the designated player can decode the private key to determine what value of the second byte.
+
+Fundamentally, card encryption is a field multiplication between data and a standard _curve25591_ shared secret:
+```
+bits256 cards777_initcrypt(bits256 data,bits256 privkey,bits256 pubkey,int32_t invert)
+{
+    bits256 hash;
+    hash = curve25519_shared(privkey,pubkey);
+    if ( invert != 0 )
+        hash = crecip_donna(hash);
+    return(fmul_donna(data,hash));
+}
+```
+The creator of the deck will thus generate a set of vectors, such that all card index values `[0,51]` are present _once, and only once_.  All cards are field element vectors, such that the corresponding player can decode the vector element and determine the value of the second byte (card index).
+```
+cards777_initcrypt(privkey,privkey,playerpubs[j],0);
+```
+Player `j` can determine a specific card's face value, by iterating through each card's public key (known to all) and finding one it can properly decode:
+```
+for (i=0; i<numcards; i++)
+{
+    cardpriv = cards777_initcrypt(cipher,playerpriv,cardpubs[i],1);
+    checkpub = curve25519(cardpriv,curve25519_basepoint9());
+    if ( bits256_cmp(checkpub,cardpubs[i]) == 0 )
+        return(cardpriv);
+}
+```
+
+The function `cards777_initcrypt` is called with the inverse flag so that `Z/X` is used in the field multiplication. This cancels out the `X/Z` reciprocal, resulting in the given card's private key. Only the public key for the matching card would generate a proper public key from the reverse calculated card private key.
+
+
