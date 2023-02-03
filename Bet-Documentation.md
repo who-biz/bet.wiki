@@ -106,7 +106,7 @@ for (i=0; i<numcards; i++)
 
 The function `cards777_initcrypt` is called with the inverse flag so that `Z/X` is used in the field multiplication. This cancels out the `X/Z` reciprocal, resulting in the given card's private key. Only the public key for the matching card would generate a proper public key from the reverse calculated card private key.
 
-## Additional Considerations and Requirements
+## Additional Considerations and Requirements in Deck Creation
 
 Above we have covered all tools needed to create and validate the cards for gameplay.
 
@@ -116,11 +116,11 @@ In order to prevent the deck creator from being able to decode any of the cards,
 
 This raw deck will be encoded with an `M-of-N` Shamir's secret for each of the players. Since it has been shown that all players are able to decode any card vector in its raw form... each card's ability to be reconstructed from the `M-of-N` Shamir's secret shards is sufficient to allow `M-of-N` reconstruction of any card. This assumes we have knowledge of how the original deck was shuffled.
 
----------
+It is possible that the deck creator falsifies the `M-of-N` backup deck, so it is necessary to obtain decks from a financially disinterested source. This source must be negative incentives against having created a faulty deck, which outweigh positive incentives of creating a faulty deck.  Inability to reconstruct a deck from the backup is a failure of a secondary mode; therefore, it is not something that can be relied upon by a deck creating attacker.  Furthermore, gains from doing so would only be realized by a participant seeking to nullify a specific game's result. If the consequence of a faulty deck is forfeiture of all funds, and liability of this scenario falls onto the deck creator, financial incentive of creating a faulty deck has been removed. Additionally, a strong financial incentive to create only valid decks is created.
 
-BELOW HAS NOT BEEN EDITED YET:
+----------------
 
-It is possible that the deck creator falsifies the MofN backup deck, so it is necessary to obtain decks from a financially disinterested source who has more to lose from having created a faulty deck than to gain from whatever havoc a faulty deck would create. Since not being able to reconstruct a deck from the backup is a failure of a secondary mode, it is not something that can be relied upon by a deck creating attacker and the gains would only be by a participant that wanted to make null and void the result of a specific game. If the consequence of a faulty deck was a forfeit of all funds and the liability of this fell onto the deck creator, we have not only removed all financial incentive to create a faulty deck, but rather created a strong financial incentive to create only valid decks.
+**BELOW HAS NOT BEEN EDITED**
 
 The other half of the required data to reconstruct a group shuffled deck is the permutation applied by each player. The requirement to obtain valid MofN data from each player is avoided if the deck creator also adds the blinding values to the MofN data.
 
