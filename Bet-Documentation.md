@@ -108,15 +108,17 @@ The function `cards777_initcrypt` is called with the inverse flag so that `Z/X` 
 
 ## Additional Considerations and Requirements in Deck Creation
 
-Above we have covered all tools needed to create and validate the cards for gameplay.
+Above we have covered all tools needed to create and validate the cards for gameplay.  However, we must also ensure that we are re-creating the proper deck (and not a different one), since all values are encrypted.
 
-However, we must also ensure that we are re-creating the proper deck (and not a different one), since all values are encrypted.  To ensure this, a commitment value or `sha256` hash of the full deck is necessary. A commitment is used in this scheme, as the probability of a separate deck existing with the correct properties (while also having the same field product of all cards) is quite low.
+### Deck Commitment, Backup, and Restoration
+
+To ensure restoration of the proper deck, a commitment value or `sha256` hash of the full deck is necessary. A commitment is used in this scheme, as the probability of a separate deck existing with the correct properties (while also having the same field product of all cards) is quite low and based on hardness of discrete log problem.
 
 In order to prevent the deck creator from being able to decode any of the cards, layered encryption and rounds of card shuffling must be present.  Additionally, any player that manages to acquire a record of the raw deck would be able to fully decode all cards.  To prevent this scenario, a blinding value is created from a high-entropy field element.  This high-entropy field element is then multiplied into each card vector element.
 
 This raw deck will be encoded with an `M-of-N` Shamir's secret for each of the players. Since it has been shown that all players are able to decode any card vector in its raw form... each card's ability to be reconstructed from the `M-of-N` Shamir's secret shards is sufficient to allow `M-of-N` reconstruction of any card. This assumes we have knowledge of how the original deck was shuffled.
 
-It is possible that the deck creator falsifies the `M-of-N` backup deck, so it is necessary to obtain decks from a financially disinterested source. This source must be negative incentives against having created a faulty deck, which outweigh positive incentives of creating a faulty deck.  Inability to reconstruct a deck from the backup is a failure of a secondary mode; therefore, it is not something that can be relied upon by a deck creating attacker.  Furthermore, gains from doing so would only be realized by a participant seeking to nullify a specific game's result. If the consequence of a faulty deck is forfeiture of all funds, and liability of this scenario falls onto the deck creator, financial incentive of creating a faulty deck has been removed. Additionally, a strong financial incentive to create only valid decks is created.
+It is possible that the deck creator falsifies the `M-of-N` backup deck, so it is necessary to obtain decks from a financially disinterested source. This source must be negatively incentivized against creation of a faulty deck. Additionally, these negative incentives must outweigh the positive incentives of faulty deck creation.  Inability to reconstruct a deck from the backup is a failure of a secondary mode; therefore, it is not something that can be relied upon by a deck creating attacker.  Furthermore, gains from doing so would only be realized by a participant seeking to nullify a specific game's result. If the consequence of a faulty deck is forfeiture of all funds, and liability of this scenario falls onto the deck creator, financial incentive of creating a faulty deck can be treated as having been fully removed. Additionally, a strong financial incentive to create only valid decks is created by the same means.
 
 ----------------
 
