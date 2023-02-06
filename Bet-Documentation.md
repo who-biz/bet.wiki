@@ -78,7 +78,7 @@ PANGEA designates specifically chosen keypairs as cards.  Additionally, it requi
 
 Players are also designated by their public keys (which should be a session based keypair). This allows encoding each card, for each player. Essentially, each "card" is a vector of field elements with a special property such that: _only the designated player can decode the private key to determine second byte's value (card identity)_.
 
-Fundamentally, card encryption is a field multiplication between data and a standard _curve25591_ shared secret:
+Fundamentally, card encryption is a field multiplication between data and a standard _curve25519_ shared secret:
 ```
 bits256 cards777_initcrypt(bits256 data,bits256 privkey,bits256 pubkey,int32_t invert)
 {
