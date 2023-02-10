@@ -136,7 +136,57 @@ With knowledge of the entire set of blinding factors assigned to each player, it
 
 In order to minimize the workload at the blockchain level, all nodes will provide `M-of-N` shards for its blinding factors and applied permutations so that the deck can be the decoded from blockchain data. This divides the work required between 1.) the p2p table nodes and 2.) the blockchain. This way, the blockchain only handles fully transparent decks and the p2p table nodes ensure that such data can be reconstructed. This, of course, assumes honest deck creators and blinding value vendors.
 
+## Protocol Description (Deck Shuffling and Card Dealing)
 
+**Step-wise description of protocol:**
 
+1. A fixed number of players, at a given table, provide pubkeys for the deck.
+2. Independent deck creating vendor (`DCV`) creates a shuffled deck as specified, along with `M-of-N` shards for backup reconstruction.
+3. Independent blinding value vendor (`BVV`) generates high entropy blinding values for each player, along with `M-of-N` shards for backup reconstruction.
+4. `player 0` sends encrypted messages to each player for all the blinding values for player 0 (`B0<sub>j</sub>`).
+5. Players apply their blinding values and permutations to the deck from step `2`, to arrive at the final shuffled deck that is published. The encrypted values sent to the subsequent node are stored.
+6. Dealt cards are taken in sequence from the final shuffled deck and sent to the designated player (or face up for table). In order to support a broadcast to all protocol for table communications, it is necessary to provide one final encryption layer prior to the last player receiving.
 
+### Decrypting Card Values
 
+Each player (excluding the final player) searches the encrypted values it sent to find a matching value and multiplies by the inverse of the blinding value to send to the prior player.
+
+The second to last player will receive an encrypted card that is of the form:
+
+```
+B1 * B0 * card vector element
+```
+
+When the second player receives this value, the `B0 * card vector element` can be discerned.
+
+### Security & Collusion Considerations
+
+If collusion occurs between the deck creator and the first player, they would collectively be able to decode the card.
+
+To mitigate this, the second player will create a `tweetnacl` encrypted message to the destination player, which holds the value of `B0 * card vector element`. Separately, the destination player will receive from the blinding values vendor an encypted message with all the possible `B0<sub>j</sub>` blinding values. With both of 1.) the `B0 * card vector element`, and 2.) all the possible `B0<sub>j</sub>` values used, the destination node can properly decode the card. No other player is able to.
+
+To analyze the potential impact of all the players knowing the `B0<sub>j</sub>` values for them:
+
+- Only the second player can benefit directly from the knowledge of the `B0<sub>j</sub>` values. Other players are incapable of reversing the `B1` blinding value.
+- However, the `B0<sub>j</sub>` disclosed values only contain cards that are dealt to each player. Therefore, the second player has the `B0<sub>j</sub>` values that were applied to its vector elements, but only for their own cards. Decoding solely the `B1 * B0 * card vector element` intended for the player in question gains this player no benefit.
+
+*Section in italics below is hard to understand - ask sg777 for clarification*
+
+- *Face up cards are matter for the destination player to be all players, or for efficiency, the first player can simply disclose the decrypted card to the table. The constraints of the privkey second byte and its pubkey known is sufficient to be able to know it is valid when the deck is fully reconstructed. To prevent such cheating, either all faceup cards should be sent to all players and/or any payouts be after the deck is reconstructed and its checksum/hash value verified.*
+
+### Potential Extension of Protocol to Other Games
+
+Card decks created with this protocol contain two important properties for security and deck integrity: 1.) decks are shuffled by all players, and 2.) player disconnection allows for deck recovery.
+
+The encoding method used in our protocol allows random "card" values of `[0, 255]`, by extension of the privkey bytes, to an arbitrarily large number.  Computational cost is linear with respect to the range of the "card" index values.
+
+As a result, the same method can be used to emulate the following games/scenarios:
+
+1. A multi-deck blackjack chute can be group shuffled.
+2. Roullette is a straightforward 37 value deck with everything "faceup".
+3. All dice based games can be emulated with "decks of power of 6 values", based on how many dice (i.e. `6*6 = 36` for two dice, `6*6*6*6*6 = 7776` for five dice).
+4. A <a href="https://wizardofodds.com/games/slots/appendix/5/">21 bell slot machine can be emulated</a> with a `20*20*20 = 8000` sized deck.
+5. A "guess the number" type of game is verifiable by all players, with winner being the player who's guess is numericaly closest.
+6. A realtime lotto can be emulated, with a different deck for each numbered "ball".
+
+While the originating context is: Texas Hold'em Poker, with requirements of a standard card deck including: 1.) face-up, 2.) face-down and 3.) table cards, the PANGEA "deck" is a generalized method to have `N` players capable of verifying a random number selected from a predetermined set of known size.  It is, therefore, quite extensible to other uses.
