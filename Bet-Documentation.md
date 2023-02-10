@@ -143,7 +143,7 @@ In order to minimize the workload at the blockchain level, all nodes will provid
 1. A fixed number of players, at a given table, provide pubkeys for the deck.
 2. Independent deck creating vendor (`DCV`) creates a shuffled deck as specified, along with `M-of-N` shards for backup reconstruction.
 3. Independent blinding value vendor (`BVV`) generates high entropy blinding values for each player, along with `M-of-N` shards for backup reconstruction.
-4. `player 0` sends encrypted messages to each player for all the blinding values for player 0 (`B0<sub>j</sub>`).
+4. `player 0` sends encrypted messages to each player for all the blinding values for player 0 (**B0<sub>j</sub>**).
 5. Players apply their blinding values and permutations to the deck from step `2`, to arrive at the final shuffled deck that is published. The encrypted values sent to the subsequent node are stored.
 6. Dealt cards are taken in sequence from the final shuffled deck and sent to the designated player (or face up for table). In order to support a broadcast to all protocol for table communications, it is necessary to provide one final encryption layer prior to the last player receiving.
 
@@ -163,12 +163,12 @@ When the second player receives this value, the `B0 * card vector element` can b
 
 If collusion occurs between the deck creator and the first player, they would collectively be able to decode the card.
 
-To mitigate this, the second player will create a `tweetnacl` encrypted message to the destination player, which holds the value of `B0 * card vector element`. Separately, the destination player will receive from the blinding values vendor an encypted message with all the possible `B0<sub>j</sub>` blinding values. With both of 1.) the `B0 * card vector element`, and 2.) all the possible `B0<sub>j</sub>` values used, the destination node can properly decode the card. No other player is able to.
+To mitigate this, the second player will create a `tweetnacl` encrypted message to the destination player, which holds the value of `B0 * card vector element`. Separately, the destination player will receive from the blinding values vendor an encypted message with all the possible **B0<sub>j</sub>** blinding values. With both of 1.) the `B0 * card vector element`, and 2.) all the possible **B0<sub>j</sub>** values used, the destination node can properly decode the card. No other player is able to.
 
-To analyze the potential impact of all the players knowing the `B0<sub>j</sub>` values for them:
+To analyze the potential impact of all the players knowing the **B0<sub>j</sub>** values for them:
 
-- Only the second player can benefit directly from the knowledge of the `B0<sub>j</sub>` values. Other players are incapable of reversing the `B1` blinding value.
-- However, the `B0<sub>j</sub>` disclosed values only contain cards that are dealt to each player. Therefore, the second player has the `B0<sub>j</sub>` values that were applied to its vector elements, but only for their own cards. Decoding solely the `B1 * B0 * card vector element` intended for the player in question gains this player no benefit.
+- Only the second player can benefit directly from the knowledge of the **B0<sub>j</sub>** values. Other players are incapable of reversing the `B1` blinding value.
+- However, the **B0<sub>j</sub>** disclosed values only contain cards that are dealt to each player. Therefore, the second player has the **B0<sub>j</sub>** values that were applied to its vector elements, but only for their own cards. Decoding solely the `B1 * B0 * card vector element` intended for the player in question gains this player no benefit.
 
 *Section in italics below is hard to understand - ask sg777 for clarification*
 
