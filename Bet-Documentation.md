@@ -120,20 +120,23 @@ This raw deck will be encoded with an `M-of-N` Shamir's secret for each of the p
 
 It is possible that the deck creator falsifies the `M-of-N` backup deck, so it is necessary to obtain decks from a financially disinterested source. This source must be negatively incentivized against creation of a faulty deck. Additionally, these negative incentives must outweigh the positive incentives of faulty deck creation.  Inability to reconstruct a deck from the backup is a failure of a secondary mode; therefore, it is not something that can be relied upon by a deck creating attacker.  Furthermore, gains from doing so would only be realized by a participant seeking to nullify a specific game's result. If the consequence of a faulty deck is forfeiture of all funds, and liability of this scenario falls onto the deck creator, financial incentive of creating a faulty deck can be treated as having been fully removed. Additionally, a strong financial incentive to create only valid decks is created by the same means.
 
-----------------
+The other half of the required data to reconstruct a group shuffled deck is the permutation applied by each player. The requirement to obtain valid `M-of-N` data from each player is avoided if the deck creator also adds the blinding values to the `M-of-N` data.
 
-**BELOW HAS NOT BEEN EDITED**
+The published deck is essentially the total of facedown cards, combined with the exact shuffling permutation from each player. Without knowing the actual card index encoded in the privkey, any participant received *no benefit* by knowing the original location of a card in the blinded deck.
 
-The other half of the required data to reconstruct a group shuffled deck is the permutation applied by each player. The requirement to obtain valid MofN data from each player is avoided if the deck creator also adds the blinding values to the MofN data.
+### Collusion Problem, Impact on Deck Recovery and Mitigation
 
-The published deck is essentially the facedown cards that all players know the exact shuffling permutation each player applied. However, without knowning the actual card index encoded in the privkey, knowing the original location of a card in the blinded deck does not provide any benefit.
+The possibility of collusion between the deck creator and any specific player, can still taint the security and fairness of a game. In order to remove this, an independent vendor of blinding factors is utilized. These blinding values are put into the `M-of-N` shards and can be reconstructed after a hand is completed, to verify proper usage by all the players.
 
-There is still the problem of possible collusion between the deck creator and any specific player. In order to remove this possibility, an independent vendor of blinding factors is utilized. These blinding values are put into the MofN shards and can be reconstructed after a hand to verify proper usage by all the players.
+The node responsible for deck creation is not able to cheat independently, without knowledge of the blinding factors.
 
-By knowing the entire set of blinding factors each player was assigned, it would be possible to bruteforce the possible encrypted values for the entire deck, so any single player disconnecting can thus be recovered from. If two players disconnect, it would still be possible, but at a drastically increased computational cost. With current day processors, it is estimated that two player disconnects can be reconstructed but a three player disconnect will be very time consuming to reconstruct.
+The blinding value vendor is not able to cheat independently, without control over the permutation applied by each node. This is strengthened by the fact that blinding vendor is oblivious to which deck is being shuffled.
 
-In order to minimize the workload at the blockchain level, all nodes will provide MofN shards for its blinding factors and applied permutations so that the deck used can be the decoded form for the blockchain to apply the game logic to. This divides the work required between the p2p table nodes and the blockchain so that the blockchain only deals with fully transparent decks and the p2p table nodes need to ensure that such data can be reconstructed, with the assumption of non-cheating deck creators and blinding value vendors.
+With knowledge of the entire set of blinding factors assigned to each player, it becomes possible to bruteforce the encrypted values for the entire deck. Therefore, recovery is possible in the event of a single player disconnection. If two players disconnect, bruteforcing is stil possible, but at a dramatically increased computational cost. With current processing capabilities, it is estimated that two player disconnects can be reconstructed. But, disconnection of three players remains prohibitively costly to reconstruct.
 
-The deck creating node will not have an easy time participating in any cheating as it wont know what blinding values are being used.
+In order to minimize the workload at the blockchain level, all nodes will provide `M-of-N` shards for its blinding factors and applied permutations so that the deck can be the decoded from blockchain data. This divides the work required between 1.) the p2p table nodes and 2.) the blockchain. This way, the blockchain only handles fully transparent decks and the p2p table nodes ensure that such data can be reconstructed. This, of course, assumes honest deck creators and blinding value vendors.
 
-The blinding value vendor will not have an easy time participating in any cheating, as it has no control over the permutation applied by each node, not to mention that it wont know what card deck is being shuffled.
+
+
+
+
