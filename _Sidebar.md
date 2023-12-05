@@ -4,7 +4,7 @@
   * ### [What Problems Does Pangaea Protocol Solve?](https://github.com/who-biz/bet/wiki/Bet-Documentation#what-problems-does-the-pangea-protocol-solve)
   * ### [Card Deck Creation](https://github.com/who-biz/bet/wiki/Bet-Documentation#card-deck-creation)
   
-    * **[Cryptographic Fundamentals](https://github.com/who-biz/bet/wiki/Bet-Documentation#overview-of-cryptographic-fundamentals-employed-by-bet)**
+    * **[Cryptographic Fundamentals Employed by Bet](https://github.com/who-biz/bet/wiki/Bet-Documentation#overview-of-cryptographic-fundamentals-employed-by-bet)**
   
     * **[Additional Considerations in Deck Creation](https://github.com/who-biz/bet/wiki/Bet-Documentation#additional-considerations-and-requirements-in-deck-creation)**
   
