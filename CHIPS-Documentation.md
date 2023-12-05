@@ -1,5 +1,6 @@
 # Introduction
 
+![GUI Representation of Poker Game]((https://github.com/who-biz/bet/assets/37732338/4a88b466-b3ea-4f83-89f7-189104f31a96)
 
 ### History of CHIPS Blockchain
 
