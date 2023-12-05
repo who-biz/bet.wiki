@@ -11,7 +11,7 @@ When CHIPS was based on Bitcoin, the blockchain was used to record game moves vi
 
 ### Future of CHIPS on VRSC
 
-**Migration to a PBaaS chain on VRSC (`chips10sec`) has enabled us to entirely drop usage of the Lightning Network, and much of the prior reliance on `OP_RETURN` scripts.  Additionally, VerusIDs and blockchain publishing have removed entirely the need for WebSockets.**
+Migration to a PBaaS chain on VRSC (`chips10sec`) has enabled us to entirely drop usage of the Lightning Network, and much of the prior reliance on `OP_RETURN` scripts.  Additionally, VerusIDs and blockchain publishing have removed entirely the need for WebSockets.
 
 Instead, this data is structured and managed using VerusIDs, VDXF (Verus Data Exchange Format), and arbitrary tokens (tied to VerusIDs) that are issued on the `chips10sec` L1 (i.e. `poker.chips10sec`). 
 
