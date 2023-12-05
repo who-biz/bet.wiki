@@ -10,15 +10,16 @@ In the context of our initial poker implementation, the following subID's are cr
 1. `cashiers`
 2. `dealers`
 
+In the following sections of this document we will discuss each ID and its usage in detail, i.e. how they are created, how they are used, who will manage them, and etc.
+
+In the context of development, we have been using `revoke_2(idaddress: iSCt7uQBePbTSJUSPAuQqv3Qjw1YZmj6FX)` and `recovery_2(idaddress: iGXhgDHN7GBmbPPXcvNoj4Lc99pQEoA8Fj)`, which are created [here](https://github.com/chips-blockchain/bet/blob/master/docs/verus_migration/rec_rev.md). These act as the revocation and recovery authorities for all the IDs that are created for development processes.
+
+Each ID mentioned needs a `controladdress`. When mainnet is launched, decisions will be made as to ownership of this address, as it is initially used to create IDs and corresponds to a keypair (public/private key). Further details about this remain to be determined - but it is important to consider, as only the controlling address and owner of the corresponding private key can make updates to these IDs. 
+
+
 ----
 
 (below here has not been edited)
-
-In the following sections of this document we discuss in detail about each of these ID's, like how they be created, what these ID's will be holding, who are the actors that manage these ID's, etc...
-
-In the context of development we been using `revoke_2(idaddress: iSCt7uQBePbTSJUSPAuQqv3Qjw1YZmj6FX)` and `recovery_2(idaddress: iGXhgDHN7GBmbPPXcvNoj4Lc99pQEoA8Fj)`, which are created [here](./rec_rev.md) and these act as the revocation and recovery authorities for all the ID's which we create for the development purposes. 
-
-For all these ID's to create there needs to be a control address, on mainenet launch we need to figure it out who can own this controladdress which is initially used to create the ID's or at the time of creation of ID's if the actors who owns the specific IDs in the bet ecosystem are identified then at the time of creating these IDs itself they will be created with the corresponding actors address as the control address for these IDs. Only the actors who has the corresponding private key of this control/primary address can update these IDs. 
 
 ## Cashiers
 
