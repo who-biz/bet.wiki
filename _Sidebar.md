@@ -3,3 +3,4 @@
 * ## [CHIPS Documentation](https://github.com/who-biz/bet/wiki/CHIPS-Documentation)
   * ### [ID Creation & Usage](https://github.com/who-biz/bet/wiki/ID-Creation-and-Usage)
   * ### [VDXF Keys, IDs, and Data Structuring](https://github.com/who-biz/bet/wiki/VDXF-Keys,-IDs,-and-Data-Structuring)
+  * ### [Player Joining & Tables](https://github.com/who-biz/bet/wiki/Player-Joining-&-Tables)
