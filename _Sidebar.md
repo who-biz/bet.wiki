@@ -6,7 +6,7 @@
   
     * **[Cryptographic Fundamentals](https://github.com/who-biz/bet/wiki/Bet-Documentation#overview-of-cryptographic-fundamentals-employed-by-bet)**
   
-    * **[Additional Considerations & Requirements](https://github.com/who-biz/bet/wiki/Bet-Documentation#additional-considerations-and-requirements-in-deck-creation)**
+    * **[Additional Considerations in Deck Creation](https://github.com/who-biz/bet/wiki/Bet-Documentation#additional-considerations-and-requirements-in-deck-creation)**
   
     * **[Protocol Description: Deck Shuffling & Card Dealing](https://github.com/who-biz/bet/wiki/Bet-Documentation#protocol-description-deck-shuffling-and-card-dealing)**
 * ## [CHIPS Documentation](https://github.com/who-biz/bet/wiki/CHIPS-Documentation)
