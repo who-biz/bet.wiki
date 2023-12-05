@@ -3,8 +3,14 @@
 
 When CHIPS was based on Bitcoin, the blockchain was used to record game moves via spending of UTXOs, and embedding of gamestate information into an `OP_RETURN` script.  Some of this functionality has been preserved for ease of integration with existing `bet` logic. However, much has also changed since the decision was made to migrate to a [VerusCoin (VRSC)](https://verus.io) PBaaS blockchain.
 
-Migration to a PBaaS chain on VRSC (`chips10sec`) has enabled us to entirely drop usage of the Lightning Network, and much of the prior reliance on `OP_RETURN` scripts.  Instead, this data is structured and managed using VerusIDs, VDXF (Verus Data Exchange Format), and arbitrary tokens (tied to VerusIDs) that are issued on the `chips10sec` L1 (i.e. `poker.chips10sec`).  We can then issue Verus subIDs on these tokens for publishing of cashier, dealer, table, etc information (i.e. `cashiers.poker.chips10sec`, `dealers.poker.chips10sec`, etc).  These serve a purpose of minimizing tx costs, while also representing data in neatly organized namespaces. 
+**Migration to a PBaaS chain on VRSC (`chips10sec`) has enabled us to entirely drop usage of the Lightning Network, and much of the prior reliance on `OP_RETURN` scripts.  Additionally, VerusIDs and blockchain publishing have removed entirely the need for WebSockets.**
 
-Previously, websockets were used to communicate data between dealers, cashiers, and players.  Instead, this approach allows us to publish information to addresses represented by a VerusID.  Publisher/subscriber-style behavior is emulated using each VerusID's `contentmultimap`, which allows us to publish user-specified data to a given identity, and for others to fetch it from the blockchain (or even mempool).
+Instead, this data is structured and managed using VerusIDs, VDXF (Verus Data Exchange Format), and arbitrary tokens (tied to VerusIDs) that are issued on the `chips10sec` L1 (i.e. `poker.chips10sec`). 
+
+Verus subIDs are issued on these tokens for publishing of cashier, dealer, table, etc information (i.e. `cashiers.poker.chips10sec`, `dealers.poker.chips10sec`, etc).  SubID usage serves the purposes of: 1.) minimizing transaction (ID update) costs, and 2.) representing data in neatly organized namespaces. 
+
+Previously, websockets were used to communicate data between dealers, cashiers, and players.  
+
+Instead, this approach allows us to publish information to addresses represented by a VerusID.  Publisher/subscriber-style behavior is emulated using each VerusID's `contentmultimap`, which allows us to publish user-specified data to a given identity, and for others to fetch it from the blockchain (or even mempool).
 
 
