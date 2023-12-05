@@ -1,12 +1,18 @@
 # Creation of ID's
 
-All ID's in the bet ecosystem are created by the authorized entitites. Who are those authorized entities and on what basis they be chosen and how they bring trust into the ecosystem will be discussed in detail at later stages. 
+All IDs in the `bet` ecosystem are created by the authorized entities. Designation of authorized entities, and the basis upon which they will be chosen, with both be determined at a later date in detail.
 
-There are few ID's which are created once and they be used for the lifetime, and there are some other ID's which are created in the context of game and once the game is played they serve no purpose and they only remain as archives. 
+There are a few IDs which will be created once and exist for the lifetime of the project. Other IDs last only for the duration of a game, and once that context is no longer useful, they will remain only as archives. 
 
-Based on the knowledge of the ecosystem we have and on how we going to organize the data in it we define the ID's and mostly create them at the launch of the specific game type and token. In the context of poker initially the following subID's are created under `poker.chips10sec@` and this list will be updated based on the need as we progress into the development.
-1. cashiers
-2. dealers
+IDs are predominantly determined by goals of data organization and knowledge of the ecosystem. Therefore, they will mostly be created with additions of a new game type.
+
+In the context of our initial poker implementation, the following subID's are created on the token (L2) `poker.chips10sec@`. This list will be updated based on needs, as development progresses.
+1. `cashiers`
+2. `dealers`
+
+----
+
+(below here has not been edited)
 
 In the following sections of this document we discuss in detail about each of these ID's, like how they be created, what these ID's will be holding, who are the actors that manage these ID's, etc...
 
