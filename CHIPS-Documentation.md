@@ -1,5 +1,5 @@
 # Introduction
-<img src="https://github.com/who-biz/bet/assets/37732338/c8f99046-5abe-4959-baff-2080ce918222" width="450" height="265">
+<img src="https://github.com/who-biz/bet/assets/37732338/9b6de9db-9b32-4c92-8f25-84912b9130f7" width="380" height="265">
 <img src="https://github.com/who-biz/bet/assets/37732338/eed39f47-8648-451d-baaa-256e951349a0" width="450" height="265">
 
 ### History of CHIPS Blockchain
