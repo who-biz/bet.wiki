@@ -9,6 +9,7 @@
     * **[Additional Considerations in Deck Creation](https://github.com/who-biz/bet/wiki/Bet-Documentation#additional-considerations-and-requirements-in-deck-creation)**
   
     * **[Protocol Description: Deck Shuffling & Card Dealing](https://github.com/who-biz/bet/wiki/Bet-Documentation#protocol-description-deck-shuffling-and-card-dealing)**
+
 * ## [CHIPS Documentation](https://github.com/who-biz/bet/wiki/CHIPS-Documentation)
   * ### [ID Creation & Usage](https://github.com/who-biz/bet/wiki/ID-Creation-and-Usage)
   * ### [VDXF Keys, IDs, and Data Structuring](https://github.com/who-biz/bet/wiki/VDXF-Keys,-IDs,-and-Data-Structuring)
