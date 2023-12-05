@@ -9,8 +9,6 @@ Instead, this data is structured and managed using VerusIDs, VDXF (Verus Data Ex
 
 Verus subIDs are issued on these tokens for publishing of cashier, dealer, table, etc information (i.e. `cashiers.poker.chips10sec`, `dealers.poker.chips10sec`, etc).  SubID usage serves the purposes of: 1.) minimizing transaction (ID update) costs, and 2.) representing data in neatly organized namespaces. 
 
-Previously, websockets were used to communicate data between dealers, cashiers, and players.  
-
-Instead, this approach allows us to publish information to addresses represented by a VerusID.  Publisher/subscriber-style behavior is emulated using each VerusID's `contentmultimap`, which allows us to publish user-specified data to a given identity, and for others to fetch it from the blockchain (or even mempool).
+This approach allows us to publish information to addresses represented by a VerusID.  Publisher/subscriber-style behavior is emulated using each VerusID's `contentmultimap`, which allows us to publish user-specified data to a given identity, and for others to fetch it from the blockchain (or even mempool).
 
 
