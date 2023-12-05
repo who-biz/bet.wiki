@@ -20,4 +20,8 @@ Verus subIDs are issued on these tokens for publishing of cashier, dealer, table
 
 This approach allows us to publish information to addresses represented by a VerusID.  Publisher/subscriber-style behavior is emulated using each VerusID's `contentmultimap`, which allows us to publish user-specified data to a given identity, and for others to fetch it from the blockchain (or even mempool).
 
+## Page/Topic Navigation
+  * **[ID Creation & Usage](https://github.com/who-biz/bet/wiki/ID-Creation-and-Usage)**
+  * **[VDXF Keys, IDs, and Data Structuring](https://github.com/who-biz/bet/wiki/VDXF-Keys,-IDs,-and-Data-Structuring)**
+  * **[Player Joining & Tables](https://github.com/who-biz/bet/wiki/Player-Joining-&-Tables)**
 
