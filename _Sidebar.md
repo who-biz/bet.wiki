@@ -3,11 +3,11 @@
   * ### [Introduction & Glossary Terms](https://github.com/who-biz/bet/wiki/Bet-Documentation#glossary-terms)
   * ### [What Problems Does Pangaea Protocol Solve?](https://github.com/who-biz/bet/wiki/Bet-Documentation#what-problems-does-the-pangea-protocol-solve)
   * ### [Card Deck Creation](https://github.com/who-biz/bet/wiki/Bet-Documentation#card-deck-creation)
-
+  
     * **[Cryptographic Fundamentals](https://github.com/who-biz/bet/wiki/Bet-Documentation#overview-of-cryptographic-fundamentals-employed-by-bet)**
-
+  
     * **[Additional Considerations & Requirements](https://github.com/who-biz/bet/wiki/Bet-Documentation#additional-considerations-and-requirements-in-deck-creation)**
-
+  
     * **[Protocol Description](https://github.com/who-biz/bet/wiki/Bet-Documentation#protocol-description-deck-shuffling-and-card-dealing)**
 * ## [CHIPS Documentation](https://github.com/who-biz/bet/wiki/CHIPS-Documentation)
   * ### [ID Creation & Usage](https://github.com/who-biz/bet/wiki/ID-Creation-and-Usage)
