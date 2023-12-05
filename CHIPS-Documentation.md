@@ -1,7 +1,15 @@
 # Introduction
-**[CHIPS](https://chips.cash)** is a blockchain with an associated cryptocurrency.  Historically speaking, CHIPS was originally based on a Bitcoin backend (0.16.0) and planned to use the Lightning Network (LN) for recording moves in card games.  We will only cover Poker in the documentation included here.
+
+
+### History of CHIPS Blockchain
+
+**[CHIPS](https://chips.cash)** is a blockchain with an associated cryptocurrency.  Historically speaking, CHIPS was originally based on a Bitcoin backend (0.16.0, later migrated to v21.0) and planned to use the Lightning Network (LN) for recording moves in card games.
+
+We will only cover Poker in the documentation included here.
 
 When CHIPS was based on Bitcoin, the blockchain was used to record game moves via spending of UTXOs, and embedding of gamestate information into an `OP_RETURN` script.  Some of this functionality has been preserved for ease of integration with existing `bet` logic. However, much has also changed since the decision was made to migrate to a [VerusCoin (VRSC)](https://verus.io) PBaaS blockchain.
+
+### Future of CHIPS on VRSC
 
 **Migration to a PBaaS chain on VRSC (`chips10sec`) has enabled us to entirely drop usage of the Lightning Network, and much of the prior reliance on `OP_RETURN` scripts.  Additionally, VerusIDs and blockchain publishing have removed entirely the need for WebSockets.**
 
